@@ -67,7 +67,18 @@
     "ruleLowercase": "Kichik harf",
     "ruleUppercase": "Katta harf",
     "ruleDigit": "Raqam",
-    "ruleWhitespace": "Bo'sh joysiz"
+    "ruleWhitespace": "Bo'sh joysiz",
+    "change": "Parolni o‘zgartirish",
+    "current": "Joriy parol",
+    "new": "Yangi parol",
+    "selfTitle": "Parolni o‘zgartirish",
+    "selfDone": "Parol o‘zgartirildi. Boshqa qurilmalarda qaytadan kirish kerak bo‘ladi.",
+    "adminTitle": "Yangi parol",
+    "adminSubtitle": "{{name}} o‘qituvchisi uchun parol. Uni o‘qituvchiga yetkazing — keyin uni tiklab bo‘lmaydi, faqat yangisini o‘rnatish mumkin.",
+    "adminDone": "{{name}} uchun parol o‘zgartirildi. Uning barcha faol sessiyalari yakunlandi.",
+    "currentIncorrect": "Joriy parol noto‘g‘ri",
+    "mustDiffer": "Yangi parol joriy paroldan farq qilishi kerak",
+    "changeError": "Parolni o‘zgartirib bo‘lmadi"
   },
   "home": {
     "welcome": "Xush kelibsiz",

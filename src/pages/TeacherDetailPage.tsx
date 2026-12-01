@@ -6,6 +6,7 @@ import {
   deleteTeacher,
   getTeacher,
   readApiError,
+  setTeacherPassword,
   type IAdminClassRow,
 } from "../api/admin";
 import {
@@ -24,6 +25,7 @@ import {
 } from "../components/Directory/DetailLayout";
 import { ConfirmDialog } from "../components/Directory/ConfirmDialog";
 import { EditUserModal } from "../components/Directory/EditUserModal";
+import { PasswordModal } from "../components/Password/PasswordModal";
 import { formatDate } from "../utils/date";
 import { formatPhoneDisplay } from "../utils/phone";
 
@@ -37,6 +39,7 @@ export default function TeacherDetailPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [isEditing, setIsEditing] = useState(false);
+  const [isSettingPassword, setIsSettingPassword] = useState(false);
   const [isConfirming, setIsConfirming] = useState(false);
   /**
    * Set from the server's refusal: deleting a teacher cascades to their
@@ -142,6 +145,13 @@ export default function TeacherDetailPage() {
             </button>
             <button
               type="button"
+              onClick={() => setIsSettingPassword(true)}
+              className={ghostButtonClass}
+            >
+              {t("password.change")}
+            </button>
+            <button
+              type="button"
               onClick={() => setIsConfirming(true)}
               className={dangerButtonClass}
             >
@@ -198,6 +208,19 @@ export default function TeacherDetailPage() {
           kind="teacher"
           user={data}
           onClose={() => setIsEditing(false)}
+        />
+      )}
+
+      {isSettingPassword && data && (
+        <PasswordModal
+          title={t("password.adminTitle")}
+          subtitle={t("password.adminSubtitle", { name: data.name })}
+          askCurrent={false}
+          successMessage={t("password.adminDone", { name: data.name })}
+          submit={({ newPassword }) =>
+            setTeacherPassword(teacherId, newPassword)
+          }
+          onClose={() => setIsSettingPassword(false)}
         />
       )}
 

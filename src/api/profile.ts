@@ -25,3 +25,24 @@ export const updateMyProfile = async (
   const { data } = await axios.patch<AuthUser>("/api/users/me", payload);
   return data;
 };
+
+export interface ChangePasswordResponse {
+  user: AuthUser;
+  token: string;
+  refreshToken: string;
+}
+
+/**
+ * Смена своего пароля. Сервер закрывает все сессии аккаунта, а этой выдаёт
+ * новую пару токенов — её нужно положить в `authStore` вместо прежней.
+ */
+export const changeMyPassword = async (payload: {
+  currentPassword: string;
+  newPassword: string;
+}): Promise<ChangePasswordResponse> => {
+  const { data } = await axios.put<ChangePasswordResponse>(
+    "/api/users/me/password",
+    payload,
+  );
+  return data;
+};

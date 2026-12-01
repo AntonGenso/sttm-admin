@@ -5,6 +5,8 @@ import { useAuthStore } from "../../store/authStore";
 import { logoutUser } from "../../api/auth";
 import { LanguageSwitcher } from "../../uikit/LanguageSwitcher";
 import { ProfileModal } from "../Profile/ProfileModal";
+import { PasswordModal } from "../Password/PasswordModal";
+import { changeMyPassword } from "../../api/profile";
 import { LegalGate } from "../Legal/LegalGate";
 import { ConsentGate } from "../Consent/ConsentGate";
 
@@ -24,6 +26,8 @@ export const MainLayout = () => {
   // Админы школу не ведут — город и школа есть только у учителя.
   const isAdmin = useAuthStore((state) => state.hasRole("admin"));
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isPasswordOpen, setIsPasswordOpen] = useState(false);
+  const setAuth = useAuthStore((state) => state.setAuth);
 
   const handleLogout = () => {
     // Best-effort: revoke the refresh token server-side before clearing local
@@ -73,6 +77,14 @@ export const MainLayout = () => {
             ) : (
               user && <span className="text-lg text-grey">{user.name}</span>
             )}
+            {user && (
+              <button
+                onClick={() => setIsPasswordOpen(true)}
+                className="text-base text-grey transition-colors hover:text-white"
+              >
+                {t("password.change")}
+              </button>
+            )}
             <button
               onClick={handleLogout}
               className="rounded-full border border-cyan-bright/40 px-4 py-1.5 text-base text-cyan-bright transition-colors hover:bg-cyan-bright/10"
@@ -89,6 +101,21 @@ export const MainLayout = () => {
 
       {isProfileOpen && (
         <ProfileModal onClose={() => setIsProfileOpen(false)} />
+      )}
+
+      {isPasswordOpen && (
+        <PasswordModal
+          title={t("password.selfTitle")}
+          askCurrent
+          successMessage={t("password.selfDone")}
+          submit={async (values) => {
+            // Старый refresh-токен сервер уже отозвал — без новой пары панель
+            // разлогинилась бы через 15 минут.
+            const session = await changeMyPassword(values);
+            setAuth(session.token, session.refreshToken, session.user);
+          }}
+          onClose={() => setIsPasswordOpen(false)}
+        />
       )}
 
       {/* Поверх всего: пока согласие не дано, панелью пользоваться нельзя. */}

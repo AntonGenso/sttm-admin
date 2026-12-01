@@ -215,6 +215,17 @@ export const updateTeacher = async (
   return data;
 };
 
+/**
+ * Новый пароль учителю. Сервер закрывает все его сессии — войти он сможет уже
+ * только с этим паролем.
+ */
+export const setTeacherPassword = async (
+  id: number,
+  password: string,
+): Promise<void> => {
+  await axios.put(`${BASE_URL}/teachers/${id}/password`, { password });
+};
+
 export const updateStudent = async (
   id: number,
   patch: UserPatch,
